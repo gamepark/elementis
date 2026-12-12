@@ -51,7 +51,9 @@ class HelpCardsLocator extends Locator<number, MaterialType, LocationType> {
 
 /** P-7: the played card waits beside the board. */
 class PushedCardLocator extends Locator<number, MaterialType, LocationType> {
-  coordinates = pushedCardCoordinates
+  getCoordinates() {
+    return pushedCardCoordinates()
+  }
 }
 
 /** P-7: an arrow outside the grid, where the played card can go back in: a click on it, or dropping the card on it, inserts it there. */

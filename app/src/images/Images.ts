@@ -33,4 +33,3 @@ const helpFile = glob(import.meta.glob<string>('./cards/help/*.webp', { eager: t
 /** The Help cards are printed in English and in French: French for the French players, English for all the others. */
 export const helpImage = (power: Power, language?: string) => helpFile(`help-${power}-${language?.startsWith('fr') ? 'fr' : 'en'}`)
 
-export const helpImages = powers.flatMap((power) => [helpImage(power, 'en'), helpImage(power, 'fr')])

@@ -22,6 +22,7 @@
   "element.3": "Erde",
   "element.4": "Luft",
   "zones.title": "Größte Zonen",
+  "zones.button": "Zonen",
   "zones.total": "Gesamt",
   "zones.total.value": "{total} / 24",
   "scoring.zone.1": "Größte Wasser-Zone",

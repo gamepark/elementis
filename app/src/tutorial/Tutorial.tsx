@@ -87,8 +87,10 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
   /** The card in a cell is flipped. */
   private flip = (cell: Cell) => (move: Move) => isMoveItem(move) && move.location.rotation === true && move.location.x === cell.x && move.location.y === cell.y && move.location.type === LocationType.Grid
 
-  /** The card in a cell is moved onto another cell: a swap. */
-  private swap = (from: Cell, to: Cell) => (move: Move, game: Game) => {
+  /** The card in a cell is moved onto another cell, or the other way round: the same swap, whichever card the player takes first. */
+  private swap = (from: Cell, to: Cell) => (move: Move, game: Game) => this.moveOnto(from, to, move, game) || this.moveOnto(to, from, move, game)
+
+  private moveOnto = (from: Cell, to: Cell, move: Move, game: Game) => {
     if (!isMoveItem(move) || move.location.type !== LocationType.Grid || move.location.x !== to.x || move.location.y !== to.y) return false
     const { x, y } = this.material(game, move.itemType).getItem(move.itemIndex).location
     return x === from.x && y === from.y

@@ -6,15 +6,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gameAnimations } from './animations/GameAnimations'
 import { App } from './App'
+import { RulesHelp } from './headers/RulesHelp'
 import { ElementisHistory } from './history/ElementisHistory'
 import { Locators } from './locators/Locators'
-import { Material } from './material/Material'
-import { tableBackground } from './material/TableBackground'
+import { Material, materialI18n } from './material/Material'
 import { ElementisScoring } from './scoring/ElementisScoring'
+import { theme } from './theme'
 import { Tutorial } from './tutorial/Tutorial'
-
-/** The background of the 4 elements instead of the cover, without the dark overlay of the default theme */
-const theme = { root: { background: { image: tableBackground, overlay: '' } } }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -24,12 +22,15 @@ createRoot(document.getElementById('root')!).render(
       optionsSpec={ElementisOptionsSpecV2}
       GameSetup={ElementisSetup}
       material={Material}
+      materialI18n={materialI18n}
       locators={Locators}
       animations={gameAnimations}
       tutorial={new Tutorial()}
       scoring={new ElementisScoring()}
       logs={new ElementisHistory()}
       theme={theme}
+      orientation="any"
+      rulesHelp={RulesHelp}
     >
       <App />
     </GameProvider>

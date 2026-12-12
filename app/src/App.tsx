@@ -1,7 +1,8 @@
-import { FailuresDialog, FullscreenDialog, LoadingScreen, MaterialGameSounds, MaterialHeader, MaterialImageLoader, Menu, useGame } from '@gamepark/react-game'
+import { FailuresDialog, LoadingScreen, MaterialGameSounds, MaterialHeader, MaterialImageLoader, Menu, useGame } from '@gamepark/react-game'
 import { MaterialGame } from '@gamepark/rules-api'
 import { useEffect, useState } from 'react'
 import { GameDisplay } from './GameDisplay'
+import { FittedHeader } from './headers/FittedHeader'
 import { Headers } from './headers/Headers'
 
 export function App() {
@@ -16,12 +17,13 @@ export function App() {
     <>
       {!!game && <GameDisplay />}
       <LoadingScreen display={loading} />
-      <MaterialHeader rulesStepsHeaders={Headers} loading={loading} />
+      <FittedHeader>
+        <MaterialHeader rulesStepsHeaders={Headers} loading={loading} />
+      </FittedHeader>
       <MaterialImageLoader onImagesLoad={() => setImagesLoading(false)} />
       <MaterialGameSounds />
       <Menu />
       <FailuresDialog />
-      <FullscreenDialog />
     </>
   )
 }

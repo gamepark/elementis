@@ -22,6 +22,7 @@
   "element.3": "Земля",
   "element.4": "Воздух",
   "zones.title": "Крупнейшие зоны",
+  "zones.button": "Зоны",
   "zones.total": "Всего",
   "zones.total.value": "{total} / 24",
   "scoring.zone.1": "Крупнейшая зона «Вода»",

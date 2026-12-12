@@ -5,7 +5,8 @@ import { MaterialType } from '@gamepark/elementis/material/MaterialType'
 import { ElementCardId, GridState } from '@gamepark/elementis/rules/GridState'
 import { MaterialLogProps, usePlayerName } from '@gamepark/react-game'
 import { MaterialGame, MaterialItem, MoveItem } from '@gamepark/rules-api'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { ElementIcon } from '../material/ElementIcon'
 
 type Props = MaterialLogProps<MoveItem<number, MaterialType, LocationType>>
 type Game = MaterialGame<number, MaterialType, LocationType>
@@ -32,6 +33,17 @@ const cardAt = (game: Game, x: number, y: number, except: { type: MaterialType; 
   return undefined
 }
 
+/** The name of a card, with the icon of its element once it is known */
+const CardName = ({ name, item, type }: { name: string; item?: MaterialItem<number, LocationType>; type?: MaterialType }) => {
+  const element = type === MaterialType.ElementCard && item?.location.rotation ? (item.id as ElementCardId | undefined)?.front : undefined
+  return (
+    <>
+      {name}
+      {element && <ElementIcon element={element} />}
+    </>
+  )
+}
+
 /** "{player} flips a Fire card", and when its power cannot be applied: "its power has no effect" [C-1, F7]. */
 export const FlipLog = (props: Props) => {
   const { t } = useTranslation()
@@ -44,19 +56,21 @@ export const FlipLog = (props: Props) => {
   if (element) (card.id as ElementCardId).front = element
   const noEffect = new GridState(after).powerMoves({ x: card.location.x!, y: card.location.y! }).length === 0
   const values = { player, element: element ? t(`element.${element as Element}`) : '' }
-  return <>{t(noEffect ? 'log.flip.no-effect' : 'log.flip', values)}</>
+  const icon = element ? <ElementIcon element={element as Element} /> : <></>
+  return <Trans i18nKey={noEffect ? 'log.flip.no-effect' : 'log.flip'} values={values} components={{ icon }} />
 }
 
 /** "{player} swaps the Fire card and a card on its power side" */
 export const SwapLog = (props: Props) => {
-  const { t } = useTranslation()
   const player = useActivePlayer(props)
   const { move, context } = props
   const moved = context.game.items[move.itemType]![move.itemIndex]
   const other = cardAt(context.game, move.location.x!, move.location.y!, { type: move.itemType, index: move.itemIndex })
   const first = useCardName(moved, move.itemType)
   const second = useCardName(other?.item, other?.type ?? MaterialType.ElementCard)
-  return <>{t('log.swap', { player, first, second })}</>
+  // The cards by name and icon (<first/>, <second/>); the names also as values, for the texts that only have {first} and {second}
+  const components = { first: <CardName name={first} item={moved} type={move.itemType} />, second: <CardName name={second} item={other?.item} type={other?.type} /> }
+  return <Trans i18nKey="log.swap" values={{ player, first, second }} components={components} />
 }
 
 /** "{player} inserts the Air card from the left of row 4" */

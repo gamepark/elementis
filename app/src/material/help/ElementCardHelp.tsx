@@ -4,7 +4,8 @@ import { MaterialType } from '@gamepark/elementis/material/MaterialType'
 import { ElementCardId, GridState } from '@gamepark/elementis/rules/GridState'
 import { Memory } from '@gamepark/elementis/rules/Memory'
 import { MaterialHelpProps, useRules } from '@gamepark/react-game'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import { ElementIcon } from '../ElementIcon'
 import { PowerRules } from './PowerRules'
 
 /**
@@ -20,12 +21,22 @@ export const ElementCardHelp = ({ item }: MaterialHelpProps<number, MaterialType
   const zone = rules && element ? new GridState(rules.game).largestZone(element).length : 0
   return (
     <>
-      <h2>{element ? t('help.element.title', { element: t(`element.${element}`) }) : t('help.power-side.title')}</h2>
+      <h2>
+        {element ? (
+          <Trans i18nKey="help.element.title" values={{ element: t(`element.${element}`) }} components={{ icon: <ElementIcon element={element} /> }} />
+        ) : (
+          t('help.power-side.title')
+        )}
+      </h2>
       {id?.back && <p>{t('help.power', { power: t(`power.${id.back}`) })}</p>}
       {element ? (
         <>
           <p>{t('help.element.zone')}</p>
-          {!expert && <p>{t('help.element.largest', { element: t(`element.${element}`), count: zone })}</p>}
+          {!expert && (
+            <p>
+              <Trans i18nKey="help.element.largest" values={{ element: t(`element.${element}`), count: zone }} components={{ icon: <ElementIcon element={element} /> }} />
+            </p>
+          )}
           <p>{t('help.element.swap')}</p>
         </>
       ) : (

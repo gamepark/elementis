@@ -47,6 +47,7 @@ Son pouvoir : **échangez la carte jouée** avec une carte orthogonalement adjac
 (zones éclairées : la carte Eau et la carte Aide de ce pouvoir ; pas d'action)
 
 **Faites glisser la carte Eau sur la carte Élémentis** pour les échanger.
+Vous pouvez aussi cliquer sur l'une, puis sur l'autre.
 (zones éclairées : la carte Eau et la carte Élémentis ; flèche dessinée à double tête entre les deux ; la carte Eau brille ; action : l'échange)
 
 Nouveau tour. Vous pouvez maintenant retourner une carte voisine de la carte Élémentis **ou** de votre carte Eau.
@@ -61,7 +62,7 @@ Attention : **deux cartes du même élément ne peuvent jamais être échangées
 (exemple dessiné : une flèche barrée entre les 2 cartes Eau ; pas d'action)
 
 Un pouvoir déplace toujours **au moins une carte Élément ou la carte Élémentis**.
-Éloignez la carte Élémentis pour laisser de la place à la zone d'Eau : **faites-la glisser sur sa voisine de gauche**.
+Éloignez la carte Élémentis pour laisser de la place à la zone d'Eau : **faites-la glisser sur sa voisine de gauche**, ou cliquez sur l'une puis sur l'autre.
 (zones éclairées : la carte Élémentis et sa voisine de gauche ; flèche dessinée à double tête ; la carte Élémentis brille ; action : l'échange)
 
 Les cartes déplacées au tour précédent sont **entourées en pointillés**.

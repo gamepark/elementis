@@ -3,6 +3,7 @@ import { Element } from '@gamepark/elementis/material/Element'
 import { GridState } from '@gamepark/elementis/rules/GridState'
 import { ScoringDescription } from '@gamepark/react-game'
 import { Trans } from 'react-i18next'
+import { ElementIcon } from '../material/ElementIcon'
 import { ElementisResultHeader } from './ElementisResultHeader'
 
 enum ScoringKey {
@@ -32,7 +33,12 @@ export class ElementisScoring implements ScoringDescription<number, ElementisRul
         </strong>
       )
     }
-    return <Trans i18nKey={`scoring.zone.${key}`} />
+    return (
+      <>
+        <Trans i18nKey={`scoring.zone.${key}`} />
+        <ElementIcon element={key as number as Element} />
+      </>
+    )
   }
 
   getScoringPlayerData(key: ScoringKey, _player: number, rules: ElementisRules) {

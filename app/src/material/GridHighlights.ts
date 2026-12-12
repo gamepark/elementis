@@ -9,13 +9,14 @@ import { ItemContext, MaterialContext } from '@gamepark/react-game'
 import { isLitByTutorial, litCss } from '../tutorial/tutorialFocus'
 import { isTutorialScripted, tutorialShine } from '../tutorial/tutorialShine'
 import { isMoveItem, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { selectedCss } from './GridSelection'
 
 type Context = ItemContext<number, MaterialType, LocationType>
 type AnyContext = MaterialContext<number, MaterialType, LocationType>
 
 /** The legal moves of the player who looks at the table, computed once per state of the game (the state can change in place). */
 let movesCache: { key: string; moves: MaterialMove<number, MaterialType, LocationType>[] } | undefined
-const myMoves = (context: AnyContext) => {
+export const myMoves = (context: AnyContext) => {
   const { items, rule, memory, tutorial } = context.rules.game
   // In the tutorial, the legal moves also depend on the step
   const key = JSON.stringify([context.player, items, rule, memory, tutorial?.step])
@@ -53,7 +54,7 @@ const isTutorialCard = (context: Context) => isTutorialScripted(context.rules.ga
 export const gridCardCss = (item: MaterialItem<number, LocationType>, context: Context) => [
   cardEdgeCss,
   isLitByTutorial(context) && litCss,
-  ...(item.location.type === LocationType.Grid ? [isMovedLastTurn(item, context) && lastMoveCss, isPlayedCard(item, context) && playedCss, isTutorialCard(context) && tutorialShine] : [])
+  ...(item.location.type === LocationType.Grid ? [isMovedLastTurn(item, context) && lastMoveCss, isPlayedCard(item, context) && playedCss, isTutorialCard(context) && tutorialShine, selectedCss(context)] : [])
 ]
 
 /**

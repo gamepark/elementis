@@ -4,8 +4,9 @@ import { elements } from '@gamepark/elementis/material/Element'
 import { GridState, WIN_THRESHOLD } from '@gamepark/elementis/rules/GridState'
 import { Memory } from '@gamepark/elementis/rules/Memory'
 import { useRules } from '@gamepark/react-game'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { elementColors } from '../material/ElementColors'
+import { ElementIcon } from '../material/ElementIcon'
 import { Tutorial } from '../tutorial/Tutorial'
 import { gold } from '../tutorial/tutorialColors'
 import { zonesLitSteps } from '../tutorial/TutorialMark'
@@ -23,20 +24,24 @@ const isLitByTutorial = (game: { tutorial?: { step: number } }) => {
 /**
  * The score help [R-8]: the size of the largest zone of each element, and the total out of 24, to reach 22 to win (F8).
  * Hidden in expert mode, where the score is only revealed at the end of the game.
+ * In the row of the panels of a screen held upright (`row`), it is behind a button that shows the total (Ludo, 12/12/2026: the
+ * panels of the players are bigger without it); the panel opens above the button, and the tutorial opens it when it tells about it.
  */
-export const ZonesPanel = () => {
+export const ZonesPanel = ({ row = false }: { row?: boolean }) => {
   const { t } = useTranslation()
   const rules = useRules<ElementisRules>()
+  const [open, setOpen] = useState(false)
   if (!rules || rules.remind(Memory.Expert)) return null
   const state = new GridState(rules.game)
   const zones = elements.map((element) => ({ element, size: state.largestZone(element).length }))
   const total = zones.reduce((sum, zone) => sum + zone.size, 0)
-  return (
-    <div css={[panelCss, isLitByTutorial(rules.game) && litCss]}>
+  const lit = isLitByTutorial(rules.game)
+  const panel = (
+    <div css={[panelCss, row && popoverCss, lit && litCss]} onClick={row ? () => setOpen(false) : undefined}>
       <div css={titleCss}>{t('zones.title')}</div>
       {zones.map(({ element, size }) => (
         <div key={element} css={lineCss}>
-          <span css={dotCss(elementColors[element])} />
+          <ElementIcon element={element} />
           <span>{t(`element.${element}`)}</span>
           <span css={sizeCss}>{size}</span>
         </div>
@@ -46,6 +51,17 @@ export const ZonesPanel = () => {
         <span css={sizeCss}>{t('zones.total.value', { total })}</span>
       </div>
       <div css={goalCss}>{t('zones.goal', { threshold: WIN_THRESHOLD })}</div>
+    </div>
+  )
+  if (!row) return panel
+  return (
+    <div css={buttonPlaceCss}>
+      <button css={[panelCss, buttonCss, lit && litCss]} onClick={() => setOpen(!open)}>
+        <span>{t('zones.button')}</span>
+        <span css={buttonTotalCss}>{t('zones.total.value', { total })}</span>
+        <span>{open || lit ? '▾' : '▴'}</span>
+      </button>
+      {(open || lit) && panel}
     </div>
   )
 }
@@ -58,6 +74,44 @@ const panelCss = css`
   background: rgba(0, 0, 0, 0.6);
   color: white;
   font-size: 1em;
+`
+
+/** In the row, the button takes the room left by the panels of the players */
+const buttonPlaceCss = css`
+  position: relative;
+  flex: 1;
+  max-width: 26em;
+  align-self: stretch;
+`
+
+const buttonCss = css`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 0 0.8em;
+  border: 0.1em solid ${gold};
+  font-family: inherit;
+  font-size: 2.4em;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+`
+
+const buttonTotalCss = css`
+  font-size: 1.2em;
+`
+
+/** Opened above the button, over the Help cards */
+const popoverCss = css`
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 1em);
+  width: 40em;
+  background: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
 `
 
 
@@ -82,12 +136,6 @@ const lineCss = css`
   line-height: 1.5;
 `
 
-const dotCss = (color: string) => css`
-  width: 0.8em;
-  height: 0.8em;
-  border-radius: 50%;
-  background: ${color};
-`
 
 const sizeCss = css`
   margin-left: auto;
