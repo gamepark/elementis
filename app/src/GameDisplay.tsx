@@ -1,23 +1,24 @@
-import { css } from '@emotion/react'
-import { DevToolsHub, GameTable, GameTableNavigation } from '@gamepark/react-game'
+import { DevToolsHub, GameTable, GameTableNavigation, useGame } from '@gamepark/react-game'
+import { MaterialGame } from '@gamepark/rules-api'
 import { tableBounds } from './locators/TableLayout'
-import { PlayerPanels } from './panels/PlayerPanels'
-import { ZonesPanel } from './panels/ZonesPanel'
+import { TableDecor } from './material/TableDecor'
+import { PanelsColumn } from './panels/PanelsColumn'
+import { tutorialBand } from './tutorial/tutorialLayout'
+import { isTutorialScripted } from './tutorial/tutorialShine'
 
 export function GameDisplay() {
-  const margin = { top: 7, left: 0, right: 30, bottom: 0 }
+  const game = useGame<MaterialGame>()
+  // The panels are on the table: it is centred on the screen, also vertically on a 4:3 screen (a tablet). During the tutorial, it leaves
+  // a band free on the right for the popups (tutorialLayout).
+  const margin = { top: 7, left: 0, right: game && isTutorialScripted(game) ? tutorialBand() : 0, bottom: 0 }
   return (
     <>
-      <GameTable {...tableBounds} margin={margin} css={process.env.NODE_ENV === 'development' && tableBorder}>
+      <GameTable {...tableBounds} margin={margin} verticalCenter>
+        <TableDecor />
         <GameTableNavigation />
-        <PlayerPanels />
-        <ZonesPanel />
+        <PanelsColumn />
         {process.env.NODE_ENV === 'development' && <DevToolsHub fabBottom="calc(5em)" />}
       </GameTable>
     </>
   )
 }
-
-const tableBorder = css`
-  border: 1px solid white;
-`

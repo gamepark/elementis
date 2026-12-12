@@ -6,6 +6,8 @@ import { Mapping } from '@gamepark/elementis/rules/GridMove'
 import { Memory } from '@gamepark/elementis/rules/Memory'
 import { RuleId } from '@gamepark/elementis/rules/RuleId'
 import { ItemContext, MaterialContext } from '@gamepark/react-game'
+import { isLitByTutorial, litCss } from '../tutorial/tutorialFocus'
+import { isTutorialScripted, tutorialShine } from '../tutorial/tutorialShine'
 import { isMoveItem, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 
 type Context = ItemContext<number, MaterialType, LocationType>
@@ -14,8 +16,9 @@ type AnyContext = MaterialContext<number, MaterialType, LocationType>
 /** The legal moves of the player who looks at the table, computed once per state of the game (the state can change in place). */
 let movesCache: { key: string; moves: MaterialMove<number, MaterialType, LocationType>[] } | undefined
 const myMoves = (context: AnyContext) => {
-  const { items, rule, memory } = context.rules.game
-  const key = JSON.stringify([context.player, items, rule, memory])
+  const { items, rule, memory, tutorial } = context.rules.game
+  // In the tutorial, the legal moves also depend on the step
+  const key = JSON.stringify([context.player, items, rule, memory, tutorial?.step])
   if (movesCache?.key !== key) {
     const moves = context.player !== undefined && context.rules.isTurnToPlay(context.player) ? context.rules.getLegalMoves(context.player) : []
     movesCache = { key, moves }
@@ -41,8 +44,28 @@ const isMovedLastTurn = (item: MaterialItem<number, LocationType>, context: Cont
 const isPlayedCard = (item: MaterialItem<number, LocationType>, context: Context) =>
   context.rules.game.rule?.id === RuleId.ApplyPower && sameCell(context.rules.remind(Memory.PlayedCell), { x: item.location.x!, y: item.location.y! })
 
-export const gridCardCss = (item: MaterialItem<number, LocationType>, context: Context) =>
-  item.location.type === LocationType.Grid && [isMovedLastTurn(item, context) && lastMoveCss, isPlayedCard(item, context) && playedCss]
+/**
+ * In the tutorial, the legal moves are those the step waits for: the card that can play them shines, to show where to click or what to
+ * drag (as the buttons of Paneveggio).
+ */
+const isTutorialCard = (context: Context) => isTutorialScripted(context.rules.game) && canPlay(context)
+
+export const gridCardCss = (item: MaterialItem<number, LocationType>, context: Context) => [
+  cardEdgeCss,
+  isLitByTutorial(context) && litCss,
+  ...(item.location.type === LocationType.Grid ? [isMovedLastTurn(item, context) && lastMoveCss, isPlayedCard(item, context) && playedCss, isTutorialCard(context) && tutorialShine] : [])
+]
+
+/**
+ * A fine light edge around each card: the cards are black at their edges, on a black table (Ludo, 12/12/2026: "on ne voit pas la
+ * bordure des cartes, cela peut être déroutant")
+ */
+// Not a filter, which would flatten the card and hide its faces when it flips. The glows of the other states replace it.
+export const cardEdgeCss = css`
+  > * {
+    box-shadow: 0 0 0 0.05em rgba(255, 255, 255, 0.45);
+  }
+`
 
 const lastMoveCss = css`
   > * {

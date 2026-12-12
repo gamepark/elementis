@@ -7,7 +7,8 @@ import { isMoveItemType, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import i18next from 'i18next'
 import { ElementisCard, elementImage, elementImages, helpImage, helpImages, powerImages } from '../images/Images'
 import { cardBorderRadius, cardSize, helpCardSize } from '../locators/TableLayout'
-import { canPlay, gridCardCss } from './GridHighlights'
+import { isLitByTutorial, litCss } from '../tutorial/tutorialFocus'
+import { canPlay, cardEdgeCss, gridCardCss } from './GridHighlights'
 import { ElementCardHelp } from './help/ElementCardHelp'
 import { ElementisCardHelp } from './help/ElementisCardHelp'
 import { HelpCardHelp } from './help/HelpCardHelp'
@@ -86,6 +87,10 @@ class HelpCardDescription extends CardDescription<number, MaterialType, Location
 
   getImages() {
     return helpImages
+  }
+
+  getItemExtraCss(_item: MaterialItem<number, LocationType>, context: Context) {
+    return [cardEdgeCss, isLitByTutorial(context) && litCss]
   }
 }
 

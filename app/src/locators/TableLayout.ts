@@ -47,9 +47,15 @@ export const helpCardCoordinates = (x: number) => ({
   y: (Math.floor(x / 2) - 1) * helpCardPitch
 })
 
+/**
+ * The panels of the players and of the largest zones, on the table right of the grid, above the played card waiting to be pushed
+ * (Ludo, 12/12/2026: the name and the scores were too far from the grid, at the edge of the screen).
+ */
+export const panelsColumn = { left: gridWidth / 2 + arrowBand + 1, top: -gridWidth / 2, width: 10 }
+
 export const tableBounds = {
   xMin: helpLeft - helpCardSize / 2 - 1,
-  xMax: pushedCardCoordinates.x + cardSize / 2 + 1,
+  xMax: Math.max(pushedCardCoordinates.x + cardSize / 2, panelsColumn.left + panelsColumn.width) + 1,
   yMin: -gridWidth / 2 - arrowBand - 0.5,
   yMax: gridWidth / 2 + arrowBand + 0.5
 }

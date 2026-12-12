@@ -9,8 +9,12 @@ import { App } from './App'
 import { ElementisHistory } from './history/ElementisHistory'
 import { Locators } from './locators/Locators'
 import { Material } from './material/Material'
+import { tableBackground } from './material/TableBackground'
 import { ElementisScoring } from './scoring/ElementisScoring'
 import { Tutorial } from './tutorial/Tutorial'
+
+/** The background of the 4 elements instead of the cover, without the dark overlay of the default theme */
+const theme = { root: { background: { image: tableBackground, overlay: '' } } }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -25,6 +29,7 @@ createRoot(document.getElementById('root')!).render(
       tutorial={new Tutorial()}
       scoring={new ElementisScoring()}
       logs={new ElementisHistory()}
+      theme={theme}
     >
       <App />
     </GameProvider>

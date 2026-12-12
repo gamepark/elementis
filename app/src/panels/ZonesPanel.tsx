@@ -1,17 +1,23 @@
 import { css } from '@emotion/react'
 import { ElementisRules } from '@gamepark/elementis/ElementisRules'
-import { Element, elements } from '@gamepark/elementis/material/Element'
+import { elements } from '@gamepark/elementis/material/Element'
 import { GridState, WIN_THRESHOLD } from '@gamepark/elementis/rules/GridState'
 import { Memory } from '@gamepark/elementis/rules/Memory'
 import { useRules } from '@gamepark/react-game'
-import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { elementColors } from '../material/ElementColors'
+import { Tutorial } from '../tutorial/Tutorial'
+import { gold } from '../tutorial/tutorialColors'
+import { zonesLitSteps } from '../tutorial/TutorialMark'
 
-const elementColors: Record<Element, string> = {
-  [Element.Water]: '#3a6fd8',
-  [Element.Fire]: '#e8336a',
-  [Element.Earth]: '#5fae4a',
-  [Element.Air]: '#f2b51d'
+let tutorialSteps: object[] | undefined
+
+/** Whether the current step of the tutorial tells about this panel: it is not a material, the focus cannot light it */
+const isLitByTutorial = (game: { tutorial?: { step: number } }) => {
+  if (!game.tutorial) return false
+  tutorialSteps ??= new Tutorial().steps
+  const step = tutorialSteps[game.tutorial.step]
+  return !!step && zonesLitSteps.has(step)
 }
 
 /**
@@ -21,13 +27,12 @@ const elementColors: Record<Element, string> = {
 export const ZonesPanel = () => {
   const { t } = useTranslation()
   const rules = useRules<ElementisRules>()
-  const root = document.getElementById('root')
-  if (!rules || !root || rules.remind(Memory.Expert)) return null
+  if (!rules || rules.remind(Memory.Expert)) return null
   const state = new GridState(rules.game)
   const zones = elements.map((element) => ({ element, size: state.largestZone(element).length }))
   const total = zones.reduce((sum, zone) => sum + zone.size, 0)
-  return createPortal(
-    <div css={[panelCss, panelPosition(rules.players.length)]}>
+  return (
+    <div css={[panelCss, isLitByTutorial(rules.game) && litCss]}>
       <div css={titleCss}>{t('zones.title')}</div>
       {zones.map(({ element, size }) => (
         <div key={element} css={lineCss}>
@@ -41,15 +46,13 @@ export const ZonesPanel = () => {
         <span css={sizeCss}>{t('zones.total.value', { total })}</span>
       </div>
       <div css={goalCss}>{t('zones.goal', { threshold: WIN_THRESHOLD })}</div>
-    </div>,
-    root
+    </div>
   )
 }
 
+/** In the column of the panels (PanelsColumn), under the panels of the players */
 const panelCss = css`
-  position: absolute;
-  right: 1em;
-  width: 28em;
+  position: relative;
   padding: 1em 1.5em;
   border-radius: 1em;
   background: rgba(0, 0, 0, 0.6);
@@ -57,8 +60,12 @@ const panelCss = css`
   font-size: 1em;
 `
 
-const panelPosition = (players: number) => css`
-  top: ${8.5 + players * 16}em;
+
+/** Lit by the tutorial, above the darkened table */
+const litCss = css`
+  z-index: 1000;
+  outline: 0.25em solid ${gold};
+  box-shadow: 0 0 1.5em 0.5em ${gold};
 `
 
 const titleCss = css`

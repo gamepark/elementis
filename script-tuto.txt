@@ -1,0 +1,90 @@
+Code le tutoriel d'Elementis.
+Partie solo (pas de bot dans Elementis) : le joueur joue tous les tours. Mode normal (pas expert) : l'encadré des plus grandes zones est visible.
+Fais une distribution aléatoire, sauf pour les cartes nécessaires au scénario des 3 premiers tours.
+Améliore les textes ci-dessous à partir des règles, et ajoute du gras et des icônes d'élément.
+Une bulle = une idée : la grille reste entière à l'écran et rien n'est assombri ; les cartes ou l'encadré dont elle parle sont mis en lumière, la carte à jouer pulse, et des flèches sont dessinées quand elle décrit un mouvement.
+
+Mise en place imposée :
+- les 6 cartes Aide de jeu : Échange sur la ligne (P-5), Poussée (P-7), Échange en diagonale (P-8), Échange de 2 cartes adjacentes (P-9), Échange avec Élémentis (P-13), Échange de la carte jouée avec une voisine (P-15) ;
+- la carte Élémentis au centre de la grille ;
+- au-dessus d'elle : une carte Eau, pouvoir P-15 (échangez la carte jouée avec une carte orthogonalement adjacente) ;
+- en dessous d'elle : une carte Eau, pouvoir P-9 (échangez deux cartes adjacentes) ;
+- à sa droite : une carte Feu, pouvoir P-7 (poussée) ;
+- les 21 autres cartes : au hasard, face pouvoir.
+
+Bienvenue dans **Elementis** !
+Elementis est un jeu **coopératif** pour 1 ou 2 joueurs, qui se joue **sans communiquer**.
+Dans ce tutoriel, vous jouez seul : vous jouez tous les tours.
+
+Rassemblez les cartes du même élément : **Eau, Feu, Terre et Air**.
+En fin de partie, seule la **plus grande zone de chaque élément** compte : 1 point par carte, 24 au maximum.
+Il faut **au minimum 22 points** pour gagner.
+
+Voici la **grille** de 5 × 5 cartes. Elles sont posées **face pouvoir** : leur élément est caché.
+*À tout moment, cliquez sur une carte pour voir son effet.*
+(zone éclairée : la grille entière)
+
+Voici la **carte Élémentis**. Elle est visible dès le début, et sa place est **tirée au hasard** à chaque partie (au centre dans ce tutoriel).
+Elle ne rapporte aucun point et ne relie pas les zones : c'est le point de départ de la partie.
+(zone éclairée : la carte Élémentis)
+
+Les 6 **cartes Aide de jeu** donnent les pouvoirs de cette partie : elles sont **tirées au hasard parmi les 12** du jeu.
+Chaque pouvoir est présent sur **4 cartes** de la grille, une de chaque élément : on ne sait jamais quel élément on va révéler.
+(zone éclairée : les 6 cartes Aide de jeu)
+
+À votre tour :
+1. **Retournez une carte** qui touche par un côté une carte Élément ou la carte Élémentis ;
+2. **Appliquez son pouvoir** : c'est obligatoire.
+Une carte dont le pouvoir **ne peut pas s'appliquer** ne peut pas être retournée. Si c'est le cas de toutes les cartes, retournez-en une **sans appliquer son pouvoir**.
+(zone éclairée : la grille ; pas d'action)
+
+Au premier tour, seules les 4 cartes qui touchent la carte Élémentis peuvent être retournées.
+**Cliquez sur la carte au-dessus d'elle** pour la retourner.
+(zones éclairées : la carte Élémentis et ses 4 voisines ; la carte au-dessus brille ; action : retourner cette carte)
+
+C'est une carte **Eau** <water/> !
+Son pouvoir : **échangez la carte jouée** avec une carte orthogonalement adjacente.
+(zones éclairées : la carte Eau et la carte Aide de ce pouvoir ; pas d'action)
+
+**Faites glisser la carte Eau sur la carte Élémentis** pour les échanger.
+(zones éclairées : la carte Eau et la carte Élémentis ; flèche dessinée à double tête entre les deux ; la carte Eau brille ; action : l'échange)
+
+Nouveau tour. Vous pouvez maintenant retourner une carte voisine de la carte Élémentis **ou** de votre carte Eau.
+**Retournez la carte sous votre carte Eau.**
+(zones éclairées : la carte Eau, la carte Élémentis et toutes les cartes retournables ; la carte sous la carte Eau brille ; action : la retourner)
+
+Une autre carte **Eau** <water/> ! Les 2 cartes se touchent par un côté : elles forment une **zone de 2 cartes**.
+(zone éclairée : les 2 cartes Eau, entourées ensemble ; et la ligne Eau de l'encadré Plus grandes zones, qui passe à 2)
+
+Son pouvoir : **échangez deux cartes adjacentes**.
+Attention : **deux cartes du même élément ne peuvent jamais être échangées**.
+(exemple dessiné : une flèche barrée entre les 2 cartes Eau ; pas d'action)
+
+Un pouvoir déplace toujours **au moins une carte Élément ou la carte Élémentis**.
+Éloignez la carte Élémentis pour laisser de la place à la zone d'Eau : **faites-la glisser sur sa voisine de gauche**.
+(zones éclairées : la carte Élémentis et sa voisine de gauche ; flèche dessinée à double tête ; la carte Élémentis brille ; action : l'échange)
+
+Les cartes déplacées au tour précédent sont **entourées en pointillés**.
+Au tour suivant, il est **interdit de faire le mouvement inverse** : on ne peut pas les échanger à nouveau.
+(zones éclairées : les 2 cartes en pointillés ; flèche barrée entre elles ; pas d'action)
+
+Nouveau tour. **Retournez la carte à droite de votre carte Eau.**
+(zone éclairée : la carte ; elle brille ; action : la retourner)
+
+Une carte **Feu** <fire/>, avec le pouvoir **Poussée** : retirez la carte jouée, puis insérez-la par l'extérieur de la grille, en poussant les cartes vers le trou qu'elle a laissé.
+(zones éclairées : la carte Feu et la carte Aide de ce pouvoir ; pas d'action)
+
+La carte Feu attend à côté de la grille. Des **flèches** montrent les bouts de ligne et de colonne où elle peut entrer.
+**Cliquez sur la flèche à droite de sa ligne** : la carte au bout de la ligne glisse dans le trou, et la carte Feu prend sa place.
+(zones éclairées : la carte Feu en attente, la ligne et la flèche à droite ; exemple dessiné : flèche d'entrée par la droite et flèche de glissement de la dernière carte vers le trou ; la flèche à droite brille ; action : la poussée)
+
+L'encadré **Plus grandes zones** donne la taille de la plus grande zone de chaque élément, et le total.
+En **mode expert**, il est caché jusqu'à la fin de la partie.
+(zone éclairée : l'encadré Plus grandes zones)
+
+À 2 joueurs, vous jouez à tour de rôle **sans communiquer** : chacun doit deviner le plan de l'autre !
+(pas de zone éclairée)
+
+La partie s'arrête quand **toutes les cartes sont retournées**.
+À vous de la finir : bonne chance !
+(fin du tutoriel ; le joueur termine la partie seul)

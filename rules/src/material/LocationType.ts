@@ -9,5 +9,10 @@ export enum LocationType {
    * P-7: where the played card goes back in, just outside an end of its row or column: x = -1 or 5 at the left or right of row y,
    * y = -1 or 5 above or below column x.
    */
-  GridEntry
+  GridEntry,
+  /**
+   * Tutorial only: an area of the table outlined, or an arrow showing a move (id: TutorialMark of the app). Never in the game state:
+   * only the focus of the tutorial uses it. Appended at the end: the rules are in version 1.0.0.
+   */
+  TutorialMark
 }

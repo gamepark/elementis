@@ -4,6 +4,8 @@ import { MaterialType } from '@gamepark/elementis/material/MaterialType'
 import { DropAreaDescription, ItemContext, Locator, MaterialContext } from '@gamepark/react-game'
 import { isMoveItem, Location, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { pushEntries } from '../material/GridHighlights'
+import { isTutorialScripted, tutorialShineSelf } from '../tutorial/tutorialShine'
+import { TutorialMarkLocator } from '../tutorial/TutorialMarkLocator'
 import { cardHoverTransform } from './CardHover'
 import { EntryArrow } from './EntryArrow'
 import { arrowSize, cardBorderRadius, cardSize, gridCellCoordinates, gridEntryCoordinates, helpCardCoordinates, pushedCardCoordinates } from './TableLayout'
@@ -59,6 +61,11 @@ class GridEntryDescription extends DropAreaDescription<number, MaterialType, Loc
   borderRadius = arrowSize / 2
   placeOnShortClick = true
   content = EntryArrow
+
+  /** In the tutorial, the only arrow shown is the one the step waits for: it shines */
+  getExtraCss(_location: Loc, context: MaterialContext<number, MaterialType, LocationType>) {
+    return isTutorialScripted(context.rules.game) ? tutorialShineSelf : undefined
+  }
 }
 
 class GridEntryLocator extends Locator<number, MaterialType, LocationType> {
@@ -77,5 +84,6 @@ export const Locators: Partial<Record<LocationType, Locator<number, MaterialType
   [LocationType.Grid]: new GridLocator(),
   [LocationType.HelpCards]: new HelpCardsLocator(),
   [LocationType.PushedCard]: new PushedCardLocator(),
-  [LocationType.GridEntry]: new GridEntryLocator()
+  [LocationType.GridEntry]: new GridEntryLocator(),
+  [LocationType.TutorialMark]: new TutorialMarkLocator()
 }

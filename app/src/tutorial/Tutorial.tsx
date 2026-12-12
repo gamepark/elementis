@@ -1,30 +1,53 @@
-import { Cell } from '@gamepark/elementis/material/Grid'
+import { Cell, orthogonalNeighbors } from '@gamepark/elementis/material/Grid'
 import { LocationType } from '@gamepark/elementis/material/LocationType'
 import { MaterialType } from '@gamepark/elementis/material/MaterialType'
+import { Power } from '@gamepark/elementis/material/Power'
+import { GridState } from '@gamepark/elementis/rules/GridState'
 import { MaterialTutorial, TutorialStep } from '@gamepark/react-game'
-import { isMoveItem, MaterialGame, MaterialMove } from '@gamepark/rules-api'
+import { isMoveItem, Location, Material, MaterialGame, MaterialMove } from '@gamepark/rules-api'
 import { Trans } from 'react-i18next'
+import { gameTextComponents } from '../material/GameText'
+import { cellsMark, pushFromRightMark, swapMark, zonesLitSteps } from './TutorialMark'
+import { litCards } from './tutorialFocus'
+import { bandSize, inBand } from './tutorialLayout'
 import { elementisCell, firstCell, me, pushCell, secondCell, TutorialSetup } from './TutorialSetup'
 
 type Game = MaterialGame<number, MaterialType, LocationType>
 type Move = MaterialMove<number, MaterialType, LocationType>
+type Step = TutorialStep<number, MaterialType, LocationType>
+type Focus = NonNullable<Step['focus']>
 
-const components = { bold: <strong />, italic: <em /> }
-const text = (key: string) => () => <Trans i18nKey={key} components={components} />
+const text = (key: string) => () => <Trans i18nKey={key} components={gameTextComponents} />
 
-/** Around what is focused, so that the table does not zoom in too much and the popup has room. */
-const margin = { top: 4, bottom: 4, left: 4, right: 4 }
+/** Around what the focus shows */
+const margin = { top: 2, bottom: 2, left: 2, right: 2 }
+
+/** The popup beside the grid, in the band on the right of the screen that the table leaves free (tutorialLayout) */
+const onRight = inBand
+const narrow = bandSize
+
+/** Turn 2: the Elementis card, above the 2 Water cards, goes to its neighbour on the left */
+const elementisLeft: Cell = { x: firstCell.x - 1, y: firstCell.y }
 
 /** Turn 3: the Fire card comes back in from the right of its row, and the card at the end slides into the hole. */
 const pushEntry = { type: LocationType.GridEntry, x: 5, y: pushCell.y }
 
+/** A step that lights the panel of the largest zones, outside the table (see ZonesPanel) */
+const litZones = (step: Step): Step => {
+  zonesLitSteps.add(step)
+  return step
+}
+
 /**
- * A solo game: the player plays every turn (F20), there is no bot in Elementis.
- * Turn 1 flips a card next to the Elementis card and swaps them; turn 2 flips a second Water card and moves the Elementis card;
- * turn 3 shows the push; then the score help, and the player finishes the game.
+ * A solo game: the player plays every turn (F20), there is no bot in Elementis. The script is script-tuto.txt.
+ * Each popup tells one thing: the whole grid stays in view, nothing is darkened, and the cards it tells about glow (Ludo, 12/12/2026:
+ * "laisse toutes les autres cartes mais met en lumière la ou les cartes concernées"). The card to play pulses (GridHighlights), and
+ * the moves are drawn (TutorialMark).
+ * Turn 1 flips the card above the Elementis card and swaps them; turn 2 flips a second Water card, forming a zone, and moves the
+ * Elementis card away; turn 3 shows the push. Then the player finishes the game.
  */
 export class Tutorial extends MaterialTutorial<number, MaterialType, LocationType> {
-  version = 1
+  version = 2
   options = { players: 1 }
   setup = new TutorialSetup()
 
@@ -39,6 +62,28 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
 
   private cards = (game: Game, cells: Cell[]) => cells.map((cell) => this.cardAt(game, cell))
 
+  private helpCard = (game: Game, power: Power) => this.material(game, MaterialType.HelpCard).id(power)
+
+  /** P-7: the played card, waiting beside the grid to be pushed back in */
+  private pushedCard = (game: Game) => this.material(game, MaterialType.ElementCard).location(LocationType.PushedCard)
+
+  /** The whole grid, and the Help cards beside it: the zoom keeps them in view, with the title above them */
+  private grid = (game: Game) => [
+    this.material(game, MaterialType.ElementCard).location(LocationType.Grid),
+    this.material(game, MaterialType.ElementisCard),
+    this.material(game, MaterialType.HelpCard)
+  ]
+
+  /**
+   * The focus of a step: the whole grid and the Help cards, and what lies beside them that the step tells about, in view; the cards it tells about glow
+   * (see tutorialFocus), and its marks are drawn. The framework does not play down the other cards.
+   */
+  private light = (lit: (game: Game) => Material<number, MaterialType, LocationType>[], locations: (game: Game) => Location<number, LocationType>[] = () => []): Focus => {
+    const focus: Focus = (game) => ({ materials: [...this.grid(game), ...lit(game)], locations: locations(game), margin, highlight: undefined })
+    litCards.set(focus, lit)
+    return focus
+  }
+
   /** The card in a cell is flipped. */
   private flip = (cell: Cell) => (move: Move) => isMoveItem(move) && move.location.rotation === true && move.location.x === cell.x && move.location.y === cell.y && move.location.type === LocationType.Grid
 
@@ -51,56 +96,99 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
 
   private pushTo = (move: Move) => isMoveItem(move) && move.location.type === pushEntry.type && move.location.x === pushEntry.x && move.location.y === pushEntry.y
 
-  steps: TutorialStep<number, MaterialType, LocationType>[] = [
+  steps: Step[] = [
     { popup: { text: text('tuto.welcome') } },
     { popup: { text: text('tuto.goal') } },
     {
-      popup: { text: text('tuto.grid'), position: { x: 30 } },
-      focus: (game) => ({ materials: [this.material(game, MaterialType.ElementCard)], margin })
+      popup: { text: text('tuto.grid'), position: onRight, size: narrow },
+      focus: this.light(() => [])
     },
     {
-      popup: { text: text('tuto.help-cards'), position: { x: 30 } },
-      focus: (game) => ({ materials: [this.material(game, MaterialType.HelpCard)], margin })
+      popup: { text: text('tuto.elementis'), position: onRight, size: narrow },
+      focus: this.light((game) => [this.material(game, MaterialType.ElementisCard)])
     },
     {
-      popup: { text: text('tuto.turn'), position: { x: 30 } },
-      focus: (game) => ({ materials: [this.material(game, MaterialType.ElementisCard)], margin })
+      popup: { text: text('tuto.help-cards'), position: onRight, size: narrow },
+      focus: this.light((game) => [this.material(game, MaterialType.HelpCard)])
     },
     {
-      popup: { text: text('tuto.flip.first'), position: { x: 30 } },
-      focus: (game) => ({ materials: [this.cardAt(game, firstCell), this.material(game, MaterialType.ElementisCard)], margin }),
+      popup: { text: text('tuto.turn'), position: onRight, size: narrow },
+      focus: this.light(() => [])
+    },
+    // Turn 1
+    {
+      popup: { text: text('tuto.flip.first'), position: onRight, size: narrow },
+      focus: this.light((game) => this.cards(game, [elementisCell, ...orthogonalNeighbors(elementisCell)])),
       move: { filter: this.flip(firstCell) }
     },
     {
-      popup: { text: text('tuto.power.first'), position: { x: 30 } },
-      focus: (game) => ({ materials: this.cards(game, [firstCell, elementisCell]), margin }),
+      popup: { text: text('tuto.power.first'), position: onRight, size: narrow },
+      focus: this.light((game) => [...this.cards(game, [firstCell]), this.helpCard(game, Power.PlayedAdjacentSwap)])
+    },
+    {
+      popup: { text: text('tuto.swap.first'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => this.cards(game, [firstCell, elementisCell]),
+        () => [swapMark(firstCell, elementisCell)]
+      ),
       move: { filter: this.swap(firstCell, elementisCell) }
     },
+    // Turn 2: the Elementis card is now above the Water card
     {
-      popup: { text: text('tuto.flip.second'), position: { x: 30 } },
-      focus: (game) => ({ materials: this.cards(game, [secondCell]), margin }),
+      popup: { text: text('tuto.flip.second'), position: onRight, size: narrow },
+      focus: this.light((game) => this.cards(game, [firstCell, elementisCell, ...new GridState(game).flippableCells])),
       move: { filter: this.flip(secondCell) }
     },
+    litZones({
+      popup: { text: text('tuto.zone'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => this.cards(game, [elementisCell, secondCell]),
+        () => [cellsMark(elementisCell, secondCell)]
+      )
+    }),
     {
-      popup: { text: text('tuto.zone'), position: { x: 30 } },
-      focus: (game) => ({ materials: this.cards(game, [elementisCell, secondCell, firstCell, { x: firstCell.x - 1, y: firstCell.y }]), margin }),
-      move: { filter: this.swap(firstCell, { x: firstCell.x - 1, y: firstCell.y }) }
+      popup: { text: text('tuto.same-element'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => [...this.cards(game, [elementisCell, secondCell]), this.helpCard(game, Power.AdjacentSwap)],
+        () => [swapMark(elementisCell, secondCell, true)]
+      )
     },
     {
-      popup: { text: text('tuto.last-move'), position: { x: 30 } },
-      focus: (game) => ({ materials: this.cards(game, [firstCell, { x: firstCell.x - 1, y: firstCell.y }]), margin })
+      popup: { text: text('tuto.anchor'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => this.cards(game, [firstCell, elementisLeft]),
+        () => [swapMark(elementisLeft, firstCell)]
+      ),
+      move: { filter: this.swap(firstCell, elementisLeft) }
     },
     {
-      popup: { text: text('tuto.flip.push'), position: { x: 30 } },
-      focus: (game) => ({ materials: this.cards(game, [pushCell]), margin }),
+      popup: { text: text('tuto.last-move'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => this.cards(game, [firstCell, elementisLeft]),
+        () => [swapMark(elementisLeft, firstCell, true)]
+      )
+    },
+    // Turn 3
+    {
+      popup: { text: text('tuto.flip.push'), position: onRight, size: narrow },
+      focus: this.light((game) => this.cards(game, [elementisCell, pushCell])),
       move: { filter: this.flip(pushCell) }
     },
     {
-      popup: { text: text('tuto.push'), position: { x: -30 } },
-      focus: (game) => ({ materials: [this.material(game, MaterialType.ElementCard).location(LocationType.PushedCard)], locations: [pushEntry], margin }),
+      // The Fire card has already left the grid: it waits beside it
+      popup: { text: text('tuto.power.push'), position: onRight, size: narrow },
+      focus: this.light((game) => [this.pushedCard(game), this.helpCard(game, Power.Push)])
+    },
+    {
+      popup: { text: text('tuto.push'), position: onRight, size: narrow },
+      focus: this.light(
+        (game) => [this.pushedCard(game), ...this.cards(game, [3, 4].map((x) => ({ x, y: pushCell.y })))],
+        () => [pushEntry, pushFromRightMark(pushCell)]
+      ),
       move: { filter: this.pushTo }
     },
-    { popup: { text: text('tuto.score') } },
+    litZones({ popup: { text: text('tuto.score'), position: { x: -20 } } }),
+    { popup: { text: text('tuto.two-players') } },
     { popup: { text: text('tuto.go') } }
   ]
 }
