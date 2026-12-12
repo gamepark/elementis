@@ -2,8 +2,9 @@ import { css } from '@emotion/react'
 import { LocationType } from '@gamepark/elementis/material/LocationType'
 import { MaterialType } from '@gamepark/elementis/material/MaterialType'
 import { RuleId } from '@gamepark/elementis/rules/RuleId'
-import { ItemContext, MaterialContext } from '@gamepark/react-game'
-import { isMoveItem, MaterialItem, MaterialMove } from '@gamepark/rules-api'
+import { ItemContext, MaterialContext, usePlay, useRules } from '@gamepark/react-game'
+import { isMoveItem, MaterialItem, MaterialMove, MaterialRules } from '@gamepark/rules-api'
+import { useEffect } from 'react'
 import { canPlay, myMoves } from './GridHighlights'
 
 type Context = ItemContext<number, MaterialType, LocationType>
@@ -65,6 +66,22 @@ export const selectOnClick = (context: Context) => {
   const selected = selectedCard(context)
   if (selected) return isSelected(context, selected) ? undefined : context.rules.material(selected.type).index(selected.index).unselectItem()
   return context.rules.material(context.type).index(context.index).selectItem()
+}
+
+/**
+ * Gives up the selection once the power is applied. A moved item keeps its `selected` flag: without this, the card selected in a turn
+ * was still selected in a later turn where it could move again, and a click on another card swapped it with that old selection.
+ * As the framework does for the menus (DraggableMaterial), the selection is given up in an effect.
+ */
+export const useUnselectAfterPower = () => {
+  const rules = useRules<MaterialRules<number, MaterialType, LocationType>>()
+  const play = usePlay()
+  useEffect(() => {
+    if (!rules || rules.game.rule?.id === RuleId.ApplyPower) return
+    for (const type of gridTypes) {
+      for (const move of rules.material(type).selected().unselectItems()) play(move, { local: true })
+    }
+  }, [rules, play])
 }
 
 /** The selected card: lifted and lit in white and gold */
