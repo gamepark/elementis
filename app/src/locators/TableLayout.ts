@@ -36,9 +36,11 @@ export const gridEntryCoordinates = (x: number, y: number) => {
 
 /**
  * Two layouts of the table (Ludo, 12/12/2026: on a phone or a tablet held upright, the landscape table was far too small).
- * Landscape: the Help cards on the left of the grid, the panels and the played card on its right.
- * Portrait: the title in the middle above the grid, clear of the zoom buttons, and the played card on its right; the Help cards in
- * one row below the grid, then the panels in one row (as few rows as possible: a tablet held upright is limited by its height).
+ * In both, the title is in the middle above the grid (Ludo, 13/12/2026).
+ * Landscape: a column on the left of the grid: the panels of the players, the Help cards in 2 columns of 3, then the button of the
+ * largest zones (Ludo, 13/12/2026); the played card waits on the right of the grid.
+ * Portrait: the played card above the right end of the grid; the Help cards in one row below the grid, then the panels in one row (as
+ * few rows as possible: a tablet held upright is limited by its height).
  * The layout follows the shape of the screen; GameDisplay draws the table again when it changes.
  */
 export const isPortrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth
@@ -48,7 +50,23 @@ const gridEdge = gridWidth / 2 + arrowBand
 
 export const helpCardSize = cardSize
 const helpCardPitch = helpCardSize + cardGap
-const helpLeft = -gridEdge - 1.5 - 2 * helpCardPitch + helpCardSize / 2
+
+/** Landscape: the column on the left of the grid, as wide as 2 Help cards */
+const columnWidth = 2 * helpCardPitch - cardGap
+const columnLeft = -gridEdge - 1.5 - columnWidth
+
+/** The panels are drawn at this scale of their units: in landscape, a panel of a player (28 units) is as wide as the column */
+const panelsScale = columnWidth / 28
+
+/**
+ * Landscape: the top of the Help cards, below the panels of 2 players (about 9.3 cm), the column centred on the grid with its
+ * button of the zones below them.
+ */
+const landscapeHelpTop = -5.3
+const landscapeHelpBottom = landscapeHelpTop + 3 * helpCardPitch - cardGap
+const columnGap = 0.8
+/** The panels of the players a little higher above the Help cards (Ludo, 13/12/2026) */
+const playersGap = 2
 
 /** Portrait: the top of the Help cards, below the arrows of the grid */
 const portraitHelpTop = gridEdge + 0.8
@@ -57,17 +75,27 @@ const portraitHelpTop = gridEdge + 0.8
 export const helpCardCoordinates = (x: number) =>
   isPortrait()
     ? { x: (x - 2.5) * helpCardPitch, y: portraitHelpTop + helpCardSize / 2 }
-    : { x: helpLeft + (x % 2) * helpCardPitch, y: (Math.floor(x / 2) - 1) * helpCardPitch }
+    : { x: columnLeft + helpCardSize / 2 + (x % 2) * helpCardPitch, y: landscapeHelpTop + helpCardSize / 2 + Math.floor(x / 2) * helpCardPitch }
+
+/** The title, as printed on the rules: its image is 696 × 236 */
+const titleRatio = 236 / 696
 
 /** Portrait: the band above the grid, for the title and the played card */
 const portraitTopBand = cardSize + 0.5
 
+/** Landscape: the title above the grid, bigger than in portrait (Ludo, 13/12/2026) */
+const landscapeTitleWidth = 17
+/**
+ * Close to the grid (Ludo, 13/12/2026): the title goes down into the band of the arrows above the grid, empty except during a push,
+ * when the arrows are drawn over the bottom of the title
+ */
+const landscapeTitleOverlap = 1.6
+const landscapeTopBand = landscapeTitleWidth * titleRatio + 0.4 - landscapeTitleOverlap
+const landscapeTitleY = -gridEdge - landscapeTopBand + 0.2 + (landscapeTitleWidth * titleRatio) / 2
+
 /** P-7: the played card waits on the right of the grid, beyond the arrows; in portrait, above its right end, over the arrows */
 export const pushedCardCoordinates = () =>
   isPortrait() ? { x: gridEdge - cardSize / 2, y: -gridEdge - portraitTopBand / 2 } : { x: gridEdge + 1 + cardSize / 2, y: 0 }
-
-/** The panels are drawn at this scale of their units (as in the column of 10 cm of the landscape table) */
-const panelsScale = 10 / 28
 
 /**
  * Portrait: the panels below the Help cards, bigger: the 2 players and the button of the largest zones fill the width of the row
@@ -77,15 +105,15 @@ const portraitPanelsTop = portraitHelpTop + helpCardSize + 1.6
 const portraitPanelsScale = 0.45
 const portraitPanelsHeight = 4.6
 
+/** Portrait: the row of the panels below the Help cards, as wide as them */
+export const panelsRow = () => ({ left: -gridEdge, top: portraitPanelsTop, width: 2 * gridEdge, scale: portraitPanelsScale })
+
 /**
- * The panels of the players and of the largest zones, on the table right of the grid, above the played card waiting to be pushed
- * (Ludo, 12/12/2026: the name and the scores were too far from the grid, at the edge of the screen); in portrait, in a row below the
- * Help cards, as wide as them.
+ * Landscape: the panels of the players above the Help cards, their bottom just above them whatever their number, and the button of
+ * the largest zones below the Help cards (Ludo, 13/12/2026).
  */
-export const panelsColumn = () =>
-  isPortrait()
-    ? { left: -gridEdge, top: portraitPanelsTop, width: 2 * gridEdge, scale: portraitPanelsScale }
-    : { left: gridEdge + 1, top: -gridWidth / 2, width: 10, scale: panelsScale }
+export const playersPlace = () => ({ left: columnLeft, bottom: landscapeHelpTop - playersGap, width: columnWidth, scale: panelsScale })
+export const zonesPlace = () => ({ left: columnLeft, top: landscapeHelpBottom + columnGap, width: columnWidth, scale: panelsScale })
 
 /** The title and the stars of the decor (TableDecor), each centred on (x, y) */
 export const decorPrints = () =>
@@ -99,11 +127,11 @@ export const decorPrints = () =>
         ]
       }
     : {
-        title: { x: -26.2, y: -14.6, width: 13 },
+        title: { x: 0, y: landscapeTitleY, width: landscapeTitleWidth },
         stars: [
-          { x: -18.8, y: -17, width: 2.6 },
-          { x: 17.3, y: -17.4, width: 2 },
-          { x: -17.6, y: 17.4, width: 1.8 }
+          { x: -landscapeTitleWidth / 2 - 1.5, y: landscapeTitleY - 0.6, width: 2.6 },
+          { x: gridEdge - arrowBand / 2, y: -gridEdge + arrowBand / 2, width: 2 },
+          { x: -gridEdge + arrowBand / 2, y: gridEdge - arrowBand / 2, width: 1.8 }
         ]
       }
 
@@ -116,11 +144,10 @@ export const tableBounds = () => {
       yMax: portraitPanelsTop + portraitPanelsHeight + 0.5
     }
   }
-  const panels = panelsColumn()
   return {
-    xMin: helpLeft - helpCardSize / 2 - 1,
-    xMax: Math.max(pushedCardCoordinates().x + cardSize / 2, panels.left + panels.width) + 1,
-    yMin: -gridEdge - 0.5,
+    xMin: columnLeft - 1,
+    xMax: pushedCardCoordinates().x + cardSize / 2 + 1,
+    yMin: -gridEdge - landscapeTopBand - 0.3,
     yMax: gridEdge + 0.5
   }
 }

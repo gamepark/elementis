@@ -189,7 +189,8 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
       ),
       move: { filter: this.pushTo }
     },
-    litZones({ popup: { text: text('tuto.score'), position: { x: -20 } } }),
+    // The panel of the zones opens in the column left of the grid: the popup stays in the band on the right
+    litZones({ popup: { text: text('tuto.score'), position: onRight, size: narrow } }),
     { popup: { text: text('tuto.two-players') } },
     { popup: { text: text('tuto.go') } }
   ]

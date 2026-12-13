@@ -7,27 +7,27 @@ import { useRules } from '@gamepark/react-game'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ElementIcon } from '../material/ElementIcon'
-import { Tutorial } from '../tutorial/Tutorial'
+import { getTutorial } from '../tutorial/tutorialInstance'
 import { gold } from '../tutorial/tutorialColors'
 import { zonesLitSteps } from '../tutorial/TutorialMark'
 
-let tutorialSteps: object[] | undefined
 
 /** Whether the current step of the tutorial tells about this panel: it is not a material, the focus cannot light it */
 const isLitByTutorial = (game: { tutorial?: { step: number } }) => {
   if (!game.tutorial) return false
-  tutorialSteps ??= new Tutorial().steps
-  const step = tutorialSteps[game.tutorial.step]
+  const step = getTutorial().steps[game.tutorial.step]
   return !!step && zonesLitSteps.has(step)
 }
 
 /**
  * The score help [R-8]: the size of the largest zone of each element, and the total out of 24, to reach 22 to win (F8).
  * Hidden in expert mode, where the score is only revealed at the end of the game.
- * In the row of the panels of a screen held upright (`row`), it is behind a button that shows the total (Ludo, 12/12/2026: the
- * panels of the players are bigger without it); the panel opens above the button, and the tutorial opens it when it tells about it.
+ * It is behind a button that shows the total (Ludo, 12/12/2026 upright, 13/12/2026 in landscape: the panels of the players are bigger
+ * without it); a click opens or closes it. It opens above the button, over the Help cards, towards the left (`opensTo`) at the right
+ * end of the row of a screen held upright, or towards the right in the column of the landscape table. The tutorial opens it when it
+ * tells about it.
  */
-export const ZonesPanel = ({ row = false }: { row?: boolean }) => {
+export const ZonesPanel = ({ opensTo }: { opensTo: 'left' | 'right' }) => {
   const { t } = useTranslation()
   const rules = useRules<ElementisRules>()
   const [open, setOpen] = useState(false)
@@ -37,7 +37,7 @@ export const ZonesPanel = ({ row = false }: { row?: boolean }) => {
   const total = zones.reduce((sum, zone) => sum + zone.size, 0)
   const lit = isLitByTutorial(rules.game)
   const panel = (
-    <div css={[panelCss, row && popoverCss, lit && litCss]} onClick={row ? () => setOpen(false) : undefined}>
+    <div css={[panelCss, popoverCss, opensTo === 'left' ? toLeftCss : toRightCss, lit && litCss]} onClick={() => setOpen(false)}>
       <div css={titleCss}>{t('zones.title')}</div>
       {zones.map(({ element, size }) => (
         <div key={element} css={lineCss}>
@@ -53,9 +53,8 @@ export const ZonesPanel = ({ row = false }: { row?: boolean }) => {
       <div css={goalCss}>{t('zones.goal', { threshold: WIN_THRESHOLD })}</div>
     </div>
   )
-  if (!row) return panel
   return (
-    <div css={buttonPlaceCss}>
+    <div css={[buttonPlaceCss, opensTo === 'left' && inRowCss]}>
       <button css={[panelCss, buttonCss, lit && litCss]} onClick={() => setOpen(!open)}>
         <span>{t('zones.button')}</span>
         <span css={buttonTotalCss}>{t('zones.total.value', { total })}</span>
@@ -66,7 +65,7 @@ export const ZonesPanel = ({ row = false }: { row?: boolean }) => {
   )
 }
 
-/** In the column of the panels (PanelsColumn), under the panels of the players */
+/** The button and the panel it opens */
 const panelCss = css`
   position: relative;
   padding: 1em 1.5em;
@@ -76,12 +75,16 @@ const panelCss = css`
   font-size: 1em;
 `
 
-/** In the row, the button takes the room left by the panels of the players */
+/** In the row, the button takes the room left by the panels of the players; in the column, its width */
 const buttonPlaceCss = css`
   position: relative;
   flex: 1;
-  max-width: 26em;
   align-self: stretch;
+  min-height: 4em;
+`
+
+const inRowCss = css`
+  max-width: 26em;
 `
 
 const buttonCss = css`
@@ -107,13 +110,23 @@ const buttonTotalCss = css`
 /** Opened above the button, over the Help cards */
 const popoverCss = css`
   position: absolute;
-  right: 0;
   bottom: calc(100% + 1em);
   width: 40em;
   background: rgba(0, 0, 0, 0.85);
   cursor: pointer;
 `
 
+
+const toLeftCss = css`
+  right: 0;
+`
+
+/** In the column of the landscape table: as wide as the column, over the Help cards, not over the grid */
+const toRightCss = css`
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+`
 
 /** Lit by the tutorial, above the darkened table */
 const litCss = css`
