@@ -82,8 +82,9 @@ const characterCss = css`
   opacity: 0.6;
 `
 
+/** Below the header of the framework (about 5.6em), not to be cut by it (Ludo, 13/12/2026) */
 const topCss = css`
-  top: 2vh;
+  top: calc(6em + 1vh);
 `
 const bottomCss = css`
   bottom: 0;
