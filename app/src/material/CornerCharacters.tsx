@@ -12,7 +12,7 @@ import { columnLeft, gridEdge, isPortrait, tableBounds } from '../locators/Table
  * table keeps all its room, even on a small screen, and the cards, panels and buttons go over them. Their images come from the cards
  * (scripts/convert-characters.mjs).
  * In landscape, each one is centred in the free space between the game and its edge of the screen, when that space is wide enough for
- * it (Ludo, 13/12/2026: on a large screen, they were off-centre); otherwise it stays against the edge. The game is the left column of the
+ * it (Ludo, 13/12/2026: on a large screen, they were off-centre); otherwise it stays against the edge, and when it would be mostly behind the game, it is hidden (Ludo, 13/12/2026: on the left of a tablet held sideways). The game is the left column of the
  * panels and the Help cards on one side, the grid with its arrows on the other.
  */
 export const CornerCharacters = () => {
@@ -41,8 +41,8 @@ const useCentredInFreeSpace = (layer: React.RefObject<HTMLDivElement | null>) =>
       const table = document.querySelector('.react-transform-component')
       const character = element?.querySelector('img')
       if (element && table && character) {
-        let left = 0
-        let right = 0
+        let left: number | undefined = 0
+        let right: number | undefined = 0
         if (!isPortrait()) {
           const box = table.getBoundingClientRect()
           const { xMin, xMax } = tableBounds()
@@ -51,11 +51,11 @@ const useCentredInFreeSpace = (layer: React.RefObject<HTMLDivElement | null>) =>
           left = offset(toScreen(columnLeft), width)
           right = offset(window.innerWidth - toScreen(gridEdge), width)
         }
-        const next = `${Math.round(left)}px ${Math.round(right)}px`
+        const next = `${left} ${right}`
         if (next !== last) {
           last = next
-          element.style.setProperty('--left', `${Math.round(left)}px`)
-          element.style.setProperty('--right', `${Math.round(right)}px`)
+          setSide(element, 'left', left)
+          setSide(element, 'right', right)
         }
       }
       frame = requestAnimationFrame(follow)
@@ -65,8 +65,16 @@ const useCentredInFreeSpace = (layer: React.RefObject<HTMLDivElement | null>) =>
   }, [layer])
 }
 
-/** From the edge of the screen: in the middle of a free space wide enough for the character, else against the edge */
-const offset = (space: number, width: number) => (space > width ? (space - width) / 2 : 0)
+/**
+ * From the edge of the screen: in the middle of a free space wide enough for the character, else against the edge, or undefined to hide
+ * it when the free space is less than half of it
+ */
+const offset = (space: number, width: number) => (space > width ? Math.round((space - width) / 2) : space >= width / 2 ? 0 : undefined)
+
+const setSide = (element: HTMLElement, side: 'left' | 'right', distance?: number) => {
+  element.style.setProperty(`--${side}`, `${distance ?? 0}px`)
+  element.style.setProperty(`--${side}-visibility`, distance === undefined ? 'hidden' : 'visible')
+}
 
 const layerCss = css`
   position: fixed;
@@ -91,7 +99,9 @@ const bottomCss = css`
 `
 const leftCss = css`
   left: var(--left, 0);
+  visibility: var(--left-visibility, visible);
 `
 const rightCss = css`
   right: var(--right, 0);
+  visibility: var(--right-visibility, visible);
 `
