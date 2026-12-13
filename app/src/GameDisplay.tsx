@@ -4,6 +4,7 @@ import { MaterialGame } from '@gamepark/rules-api'
 import { useEffect, useState } from 'react'
 import { isPortrait, tableBounds } from './locators/TableLayout'
 import { useUnselectAfterPower } from './material/GridSelection'
+import { CornerCharacters } from './material/CornerCharacters'
 import { TableDecor } from './material/TableDecor'
 import { PanelsColumn } from './panels/PanelsColumn'
 import { gold, goldLight, night, nightLight } from './theme'
@@ -25,6 +26,7 @@ export function GameDisplay() {
   // top of the screen, under the header, rather than centred (Ludo, 12/12/2026)
   return (
     <>
+      <CornerCharacters />
       <GameTable key={portrait ? 'portrait' : 'landscape'} {...tableBounds()} margin={margin} verticalCenter={!portrait}>
         <TableDecor />
         <GameTableNavigation css={navigation} />

@@ -46,14 +46,14 @@ export const gridEntryCoordinates = (x: number, y: number) => {
 export const isPortrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth
 
 /** The edge of the grid with its arrows, from its center */
-const gridEdge = gridWidth / 2 + arrowBand
+export const gridEdge = gridWidth / 2 + arrowBand
 
 export const helpCardSize = cardSize
 const helpCardPitch = helpCardSize + cardGap
 
 /** Landscape: the column on the left of the grid, as wide as 2 Help cards */
 const columnWidth = 2 * helpCardPitch - cardGap
-const columnLeft = -gridEdge - 1.5 - columnWidth
+export const columnLeft = -gridEdge - 1.5 - columnWidth
 
 /** The panels are drawn at this scale of their units: in landscape, a panel of a player (28 units) is as wide as the column */
 const panelsScale = columnWidth / 28
