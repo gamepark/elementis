@@ -12,7 +12,7 @@ import { Locators } from './locators/Locators'
 import { Material, materialI18n } from './material/Material'
 import { ElementisScoring } from './scoring/ElementisScoring'
 import { theme } from './theme'
-import { Tutorial } from './tutorial/Tutorial'
+import { getTutorial } from './tutorial/tutorialInstance'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -25,7 +25,7 @@ createRoot(document.getElementById('root')!).render(
       materialI18n={materialI18n}
       locators={Locators}
       animations={gameAnimations}
-      tutorial={new Tutorial()}
+      tutorial={getTutorial()}
       scoring={new ElementisScoring()}
       logs={new ElementisHistory()}
       theme={theme}

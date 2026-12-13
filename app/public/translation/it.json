@@ -38,7 +38,7 @@
   "rules.flip.2": "Si può scegliere solo una carta il cui potere può essere applicato. Se nessuna può, gira una qualsiasi carta vicina: il suo potere <bold>non ha effetto</bold>.",
   "rules.flip.3": "La partita finisce quando tutte le carte sono girate. Per ogni elemento conta solo la zona più grande: 1 punto per carta. Servono <bold>almeno 22 punti su 24</bold> per vincere.",
   "rules.power.title": "Applicare il potere",
-  "rules.power.1": "Applica il potere della carta che hai appena girato: è <bold>obbligatorio</bold> appena è realizzabile. Ogni potere è spiegato su una carta Aiuto, a sinistra della griglia.",
+  "rules.power.1": "Applica il potere della carta che hai appena girato: è <bold>obbligatorio</bold> appena è realizzabile. Ogni potere è spiegato su una carta Aiuto, accanto alla griglia.",
   "rules.power.2": "Per scambiare due carte, trascinane una sull’altra, oppure clicca su una e poi sull’altra.",
   "rules.power.3": "Un potere sposta sempre almeno una carta sul lato elemento o la carta Elementis. È vietato scambiare due carte dello stesso elemento e fare la mossa inversa di quella del turno precedente: le carte che ha spostato sono contornate da un tratteggio.",
   "rules.power.4": "Quando il potere toglie la carta giocata, clicca su una freccia intorno alla griglia: la carta entra da lì e spinge le carte della sua riga o colonna verso il buco.",

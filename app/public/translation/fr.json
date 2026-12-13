@@ -38,7 +38,7 @@
   "rules.flip.2": "Seule une carte dont le pouvoir peut s’appliquer peut être choisie. Si aucune ne le peut, retournez n’importe quelle carte voisine : son pouvoir est <bold>sans effet</bold>.",
   "rules.flip.3": "La partie s’arrête quand toutes les cartes sont retournées. Pour chaque élément, seule la plus grande zone compte : 1 point par carte. Il faut <bold>au moins 22 points sur 24</bold> pour gagner.",
   "rules.power.title": "Appliquer le pouvoir",
-  "rules.power.1": "Appliquez le pouvoir de la carte que vous venez de retourner : il est <bold>obligatoire</bold> dès qu’il est réalisable. Chaque pouvoir est expliqué sur une carte Aide de jeu, à gauche de la grille.",
+  "rules.power.1": "Appliquez le pouvoir de la carte que vous venez de retourner : il est <bold>obligatoire</bold> dès qu’il est réalisable. Chaque pouvoir est expliqué sur une carte Aide de jeu, à côté de la grille.",
   "rules.power.2": "Pour échanger deux cartes, faites glisser l’une sur l’autre, ou cliquez sur l’une puis sur l’autre.",
   "rules.power.3": "Un pouvoir déplace toujours au moins une carte face élément ou la carte Élémentis. Il est interdit d’échanger deux cartes du même élément, et de faire le mouvement inverse de celui du tour précédent : les cartes qu’il a déplacées sont entourées en pointillés.",
   "rules.power.4": "Quand le pouvoir retire la carte jouée, cliquez sur une flèche autour de la grille : la carte y rentre et pousse les cartes de sa ligne ou de sa colonne vers le trou.",

@@ -38,7 +38,7 @@
   "rules.flip.2": "Solo se puede elegir una carta cuyo poder pueda aplicarse. Si ninguna puede, gira cualquier carta vecina: su poder <bold>no tiene efecto</bold>.",
   "rules.flip.3": "La partida termina cuando todas las cartas están giradas. Para cada elemento, solo cuenta la zona más grande: 1 punto por carta. Hacen falta <bold>al menos 22 puntos de 24</bold> para ganar.",
   "rules.power.title": "Aplicar el poder",
-  "rules.power.1": "Aplica el poder de la carta que acabas de girar: es <bold>obligatorio</bold> en cuanto se puede realizar. Cada poder se explica en una carta de Ayuda, a la izquierda de la cuadrícula.",
+  "rules.power.1": "Aplica el poder de la carta que acabas de girar: es <bold>obligatorio</bold> en cuanto se puede realizar. Cada poder se explica en una carta de Ayuda, junto a la cuadrícula.",
   "rules.power.2": "Para intercambiar dos cartas, arrastra una sobre la otra, o haz clic en una y luego en la otra.",
   "rules.power.3": "Un poder siempre mueve al menos una carta por su cara de elemento o la carta Elementis. Está prohibido intercambiar dos cartas del mismo elemento y hacer el movimiento inverso al del turno anterior: las cartas que movió están rodeadas con línea discontinua.",
   "rules.power.4": "Cuando el poder retira la carta jugada, haz clic en una flecha alrededor de la cuadrícula: la carta entra por ahí y empuja las cartas de su fila o columna hacia el hueco.",

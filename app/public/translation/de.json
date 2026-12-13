@@ -38,7 +38,7 @@
   "rules.flip.2": "Nur eine Karte, deren Fähigkeit angewendet werden kann, darf gewählt werden. Kann das keine, decke eine beliebige benachbarte Karte auf: Ihre Fähigkeit bleibt <bold>ohne Wirkung</bold>.",
   "rules.flip.3": "Die Partie endet, wenn alle Karten aufgedeckt sind. Für jedes Element zählt nur die größte Zone: 1 Punkt pro Karte. Zum Sieg braucht ihr <bold>mindestens 22 von 24 Punkten</bold>.",
   "rules.power.title": "Die Fähigkeit anwenden",
-  "rules.power.1": "Wende die Fähigkeit der gerade aufgedeckten Karte an: Sie ist <bold>Pflicht</bold>, sobald sie möglich ist. Jede Fähigkeit wird auf einer Hilfekarte links vom Raster erklärt.",
+  "rules.power.1": "Wende die Fähigkeit der gerade aufgedeckten Karte an: Sie ist <bold>Pflicht</bold>, sobald sie möglich ist. Jede Fähigkeit wird auf einer Hilfekarte neben dem Raster erklärt.",
   "rules.power.2": "Um zwei Karten zu tauschen, ziehe eine auf die andere, oder klicke erst auf die eine, dann auf die andere.",
   "rules.power.3": "Eine Fähigkeit bewegt immer mindestens eine Karte mit der Elementseite nach oben oder die Elementis-Karte. Verboten ist es, zwei Karten desselben Elements zu tauschen und die Umkehrung des Zuges der vorigen Runde auszuführen: Die dabei bewegten Karten sind gestrichelt umrandet.",
   "rules.power.4": "Nimmt die Fähigkeit die gespielte Karte heraus, klicke auf einen Pfeil rund um das Raster: Die Karte kommt dort hinein und schiebt die Karten ihrer Reihe oder Spalte in Richtung des Lochs.",

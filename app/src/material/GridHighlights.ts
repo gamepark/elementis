@@ -10,22 +10,26 @@ import { isLitByTutorial, litCss } from '../tutorial/tutorialFocus'
 import { isTutorialScripted, tutorialShine } from '../tutorial/tutorialShine'
 import { isMoveItem, MaterialItem, MaterialMove } from '@gamepark/rules-api'
 import { selectedCss } from './GridSelection'
+import { taskCache } from './taskCache'
 
 type Context = ItemContext<number, MaterialType, LocationType>
 type AnyContext = MaterialContext<number, MaterialType, LocationType>
 
 /** The legal moves of the player who looks at the table, computed once per state of the game (the state can change in place). */
 let movesCache: { key: string; moves: MaterialMove<number, MaterialType, LocationType>[] } | undefined
-export const myMoves = (context: AnyContext) => {
-  const { items, rule, memory, tutorial } = context.rules.game
-  // In the tutorial, the legal moves also depend on the step
-  const key = JSON.stringify([context.player, items, rule, memory, tutorial?.step])
-  if (movesCache?.key !== key) {
-    const moves = context.player !== undefined && context.rules.isTurnToPlay(context.player) ? context.rules.getLegalMoves(context.player) : []
-    movesCache = { key, moves }
-  }
-  return movesCache.moves
-}
+const movesOfTask = taskCache<MaterialMove<number, MaterialType, LocationType>[]>()
+export const myMoves = (context: AnyContext) =>
+  // Each card asks for them several times while the table is drawn: the state is compared once per drawing
+  movesOfTask([context.rules.game, context.player], () => {
+    const { items, rule, memory, tutorial } = context.rules.game
+    // In the tutorial, the legal moves also depend on the step
+    const key = JSON.stringify([context.player, items, rule, memory, tutorial?.step])
+    if (movesCache?.key !== key) {
+      const moves = context.player !== undefined && context.rules.isTurnToPlay(context.player) ? context.rules.getLegalMoves(context.player) : []
+      movesCache = { key, moves }
+    }
+    return movesCache.moves
+  })
 
 /** A card the player can play: flip it, or move it to apply the power of the card just flipped. */
 export const canPlay = (context: Context) =>

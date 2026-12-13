@@ -106,10 +106,15 @@ export const theme = {
     waitBackground: '#3a3a5a'
   },
   header: {
+    /**
+     * The text stays clear of the buttons of the framework: 1 button on the left (8em), 2 on the right (full screen and menu, 15em).
+     * The bar of the framework keeps 10em on each side: on a phone, the text went under the buttons on the right.
+     */
     bar: css`
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0 16em 0 9em;
       h1 {
         font-size: calc(3.4em * var(--header-fit, 1));
         line-height: 1.2;

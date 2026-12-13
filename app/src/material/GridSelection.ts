@@ -61,8 +61,10 @@ export const isPlayable = (context: Context) => {
  * selected, the click gives it up first: a second click selects this one.
  */
 export const selectOnClick = (context: Context) => {
-  // Only the swaps of a power: a card to flip is flipped by the click (canShortClick)
+  // Only the swaps of a power: a card to flip is flipped by the click (canShortClick), and the played card waiting to be pushed back
+  // in (P-7) is played by a click on an arrow
   if (context.rules.game.rule?.id !== RuleId.ApplyPower || !canPlay(context)) return undefined
+  if (context.rules.material(context.type).getItem(context.index).location.type !== LocationType.Grid) return undefined
   const selected = selectedCard(context)
   if (selected) return isSelected(context, selected) ? undefined : context.rules.material(selected.type).index(selected.index).unselectItem()
   return context.rules.material(context.type).index(context.index).selectItem()

@@ -38,7 +38,7 @@
   "rules.flip.2": "Only a card whose power can be applied may be chosen. If no card can, flip any neighbouring card: its power has <bold>no effect</bold>.",
   "rules.flip.3": "The game ends when all the cards are flipped. For each element, only the largest zone counts: 1 point per card. You need <bold>at least 22 points out of 24</bold> to win.",
   "rules.power.title": "Apply the power",
-  "rules.power.1": "Apply the power of the card you have just flipped: it is <bold>compulsory</bold> as soon as it can be done. Each power is explained on a Help card, left of the grid.",
+  "rules.power.1": "Apply the power of the card you have just flipped: it is <bold>compulsory</bold> as soon as it can be done. Each power is explained on a Help card, beside the grid.",
   "rules.power.2": "To swap two cards, drag one onto the other, or click one and then the other.",
   "rules.power.3": "A power always moves at least one card on its element side or the Elementis card. You may not swap two cards of the same element, nor make the inverse of the move of the previous turn: the cards it moved are outlined with dashes.",
   "rules.power.4": "When the power removes the played card, click an arrow around the grid: the card goes in there and pushes the cards of its row or column towards the hole.",
