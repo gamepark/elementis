@@ -135,6 +135,12 @@ export const decorPrints = () =>
         ]
       }
 
+/** From the top of the grid up to the top of the title: the tutorial keeps the title in view when it zooms on the grid */
+export const titleAboveGrid = () => {
+  const { y, width } = decorPrints().title
+  return -gridWidth / 2 - (y - (width * titleRatio) / 2)
+}
+
 export const tableBounds = () => {
   if (isPortrait()) {
     return {

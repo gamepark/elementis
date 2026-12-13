@@ -9,11 +9,13 @@ import { PanelsColumn } from './panels/PanelsColumn'
 import { gold, goldLight, night, nightLight } from './theme'
 import { tutorialMargin } from './tutorial/tutorialLayout'
 import { isTutorialScripted } from './tutorial/tutorialShine'
+import { usePopupBesideGrid } from './tutorial/usePopupBesideGrid'
 
 export function GameDisplay() {
   const game = useGame<MaterialGame>()
   const portrait = usePortrait()
   useUnselectAfterPower()
+  usePopupBesideGrid(game)
   // The panels are on the table: it is centred on the screen, also vertically on a 4:3 screen (a tablet). During the tutorial, it leaves
   // a band free on the right of the screen, or at the bottom of a screen held upright, for the popups (tutorialLayout).
   const tutorial = game && isTutorialScripted(game) ? tutorialMargin() : { right: 0, bottom: 0 }

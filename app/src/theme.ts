@@ -82,7 +82,10 @@ export const theme = {
    */
   tutorial: {
     container: css`
+      /* Landscape: beside the grid, the popup is moved left by usePopupBesideGrid, on top of the place the step gives it */
+      translate: var(--elementis-popup-shift, 0px) 0;
       @media (max-aspect-ratio: 1/1) {
+        translate: none;
         position: fixed;
         left: 1.5em;
         right: 1.5em;

@@ -42,3 +42,25 @@ export const bandSize = {
     return popupWidth()
   }
 }
+
+/**
+ * The same place, but the popup is then moved left, to the middle between the grid and the edge of the screen: in the band, it stuck to
+ * the edge, far from the grid (Ludo, 13/12/2026). The empty place of the played card of a push is between them; the steps of the push
+ * keep the popup in the band, beside that card (usePopupBesideGrid).
+ */
+export const besideGrid = {
+  get x() {
+    return inBand.x
+  },
+  y: inBand.y
+}
+
+/** In pixels, how far left the popup beside the grid moves from the band, for the right edge of the grid at gridRight on the screen */
+export const besideGridShift = (gridRight: number) => {
+  const em = emPx()
+  const width = popupWidth() * em
+  const inBandCenter = window.innerWidth / 2 + inBand.x * em
+  const middle = (gridRight + window.innerWidth) / 2
+  // Never over the grid, never further right than the band
+  return Math.min(0, Math.max(middle, gridRight + gap * em + width / 2) - inBandCenter)
+}

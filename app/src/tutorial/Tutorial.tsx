@@ -9,7 +9,8 @@ import { Trans } from 'react-i18next'
 import { gameTextComponents } from '../material/GameText'
 import { cellsMark, pushFromRightMark, swapMark, zonesLitSteps } from './TutorialMark'
 import { litCards } from './tutorialFocus'
-import { bandSize, inBand } from './tutorialLayout'
+import { titleAboveGrid } from '../locators/TableLayout'
+import { bandSize, besideGrid, inBand } from './tutorialLayout'
 import { elementisCell, firstCell, me, pushCell, secondCell, TutorialSetup } from './TutorialSetup'
 
 type Game = MaterialGame<number, MaterialType, LocationType>
@@ -19,11 +20,13 @@ type Focus = NonNullable<Step['focus']>
 
 const text = (key: string) => () => <Trans i18nKey={key} components={gameTextComponents} />
 
-/** Around what the focus shows */
-const margin = { top: 2, bottom: 2, left: 2, right: 2 }
+/** Around what the focus shows; above the grid, up to the top of the title, which went under the header (Ludo, 13/12/2026) */
+const margin = () => ({ top: titleAboveGrid() + 1, bottom: 2, left: 2, right: 2 })
 
-/** The popup beside the grid, in the band on the right of the screen that the table leaves free (tutorialLayout) */
-const onRight = inBand
+/** The popup beside the grid, on the right of the screen that the table leaves free (tutorialLayout) */
+const onRight = besideGrid
+/** The steps of the push: the popup stays in the band, beside the played card that waits on the right of the grid */
+const inBandRight = inBand
 const narrow = bandSize
 
 /** Turn 2: the Elementis card, above the 2 Water cards, goes to its neighbour on the left */
@@ -79,7 +82,7 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
    * (see tutorialFocus), and its marks are drawn. The framework does not play down the other cards.
    */
   private light = (lit: (game: Game) => Material<number, MaterialType, LocationType>[], locations: (game: Game) => Location<number, LocationType>[] = () => []): Focus => {
-    const focus: Focus = (game) => ({ materials: [...this.grid(game), ...lit(game)], locations: locations(game), margin, highlight: undefined })
+    const focus: Focus = (game) => ({ materials: [...this.grid(game), ...lit(game)], locations: locations(game), margin: margin(), highlight: undefined })
     litCards.set(focus, lit)
     return focus
   }
@@ -178,11 +181,11 @@ export class Tutorial extends MaterialTutorial<number, MaterialType, LocationTyp
     },
     {
       // The Fire card has already left the grid: it waits beside it
-      popup: { text: text('tuto.power.push'), position: onRight, size: narrow },
+      popup: { text: text('tuto.power.push'), position: inBandRight, size: narrow },
       focus: this.light((game) => [this.pushedCard(game), this.helpCard(game, Power.Push)])
     },
     {
-      popup: { text: text('tuto.push'), position: onRight, size: narrow },
+      popup: { text: text('tuto.push'), position: inBandRight, size: narrow },
       focus: this.light(
         (game) => [this.pushedCard(game), ...this.cards(game, [3, 4].map((x) => ({ x, y: pushCell.y })))],
         () => [pushEntry, pushFromRightMark(pushCell)]
